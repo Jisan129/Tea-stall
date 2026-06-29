@@ -1,0 +1,9 @@
+/* ── Webfonts ──────────────────────────────────────────────────────────────
+   Sourced from Google Fonts. These are NEAREST-MATCH substitutions chosen for
+   the cyberpunk / HUD brief — flag to user if exact licensed faces are required.
+     · Chakra Petch  — angular techno display + UI
+     · Share Tech Mono — terminal / HUD readout mono
+     · Tektur — heavy condensed glitch headlines
+     · Hind Siliguri — Bangla (বাংলা) script for neon signage
+*/
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Share+Tech+Mono&family=Tektur:wght@500;700;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap');

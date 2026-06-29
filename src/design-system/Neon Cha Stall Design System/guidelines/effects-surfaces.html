@@ -1,0 +1,20 @@
+<!-- @dsCard group="Spacing" viewport="700x200" name="Glass · scanline · glitch" subtitle="Surface treatments: smoked glass, CRT lines, glitch jitter" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"/>
+<link rel="stylesheet" href="../styles.css"/>
+<style>
+ html,body{margin:0;background:var(--grad-night-sky);font-family:var(--font-mono);}
+ .wrap{padding:22px;display:flex;gap:16px;align-items:stretch;}
+ .tile{flex:1;height:128px;display:flex;align-items:flex-end;padding:12px;color:var(--text-secondary);font-size:11px;letter-spacing:.06em;position:relative;overflow:hidden;border:1px solid rgba(123,251,255,.18);}
+ .glass{background:var(--glass-fill);backdrop-filter:var(--glass-blur);box-shadow:var(--box-glow-cyan);}
+ .scan{background:var(--surface);}
+ .scan::after{content:"";position:absolute;inset:0;background:var(--scanlines);}
+ .glitch span{position:relative;font:var(--fw-black) 28px var(--font-display);color:var(--text-primary);}
+ .glitch .a{position:absolute;inset:0;color:var(--neon-cyan);mix-blend-mode:screen;animation:glitch-shift 700ms steps(2) infinite;transform:translateX(-2px);}
+ .glitch .b{position:absolute;inset:0;color:var(--neon-magenta);mix-blend-mode:screen;animation:glitch-shift 700ms steps(2) infinite;animation-delay:120ms;transform:translateX(2px);}
+</style></head><body>
+ <div class="wrap">
+  <div class="tile glass">--glass-fill + blur</div>
+  <div class="tile scan"><span style="position:relative;z-index:2">--scanlines</span></div>
+  <div class="tile glitch" style="background:var(--night-700);align-items:center;justify-content:center"><span><span class="a">GLITCH</span><span class="b">GLITCH</span><span style="position:relative">GLITCH</span></span></div>
+ </div>
+</body></html>

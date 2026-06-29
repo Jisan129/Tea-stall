@@ -1,0 +1,377 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/hud/**",
+              "ui_kits/hero/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Chakra Petch|Share Tech Mono|Tektur|Hind Siliguri))/i]",
+        "message": "Font not provided by the design system. Available: Chakra Petch, Share Tech Mono, Tektur, Hind Siliguri."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GlitchText'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|as|size|color|active|intensity|font|style|key|ref|className|style|children)$/]",
+        "message": "<GlitchText> doesn't accept that prop. Declared props: children, as, size, color, active, intensity, font, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GlitchText'] > JSXAttribute[name.name='intensity'] > Literal[value!=/^(?:low|med|high)$/]",
+        "message": "<GlitchText> intensity must be one of 'low' | 'med' | 'high'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='HudPanel'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|label|accent|status|corners|scan|style|key|ref|className|style|children)$/]",
+        "message": "<HudPanel> doesn't accept that prop. Declared props: children, label, accent, status, corners, scan, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='HudPanel'] > JSXAttribute[name.name='accent'] > Literal[value!=/^(?:cyan|magenta|violet|warm)$/]",
+        "message": "<HudPanel> accent must be one of 'cyan' | 'magenta' | 'violet' | 'warm'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='NeonBadge'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|tone|solid|dot|style|key|ref|className|style|children)$/]",
+        "message": "<NeonBadge> doesn't accept that prop. Declared props: children, tone, solid, dot, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='NeonBadge'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:ok|warn|alert|cyan|hot|warm)$/]",
+        "message": "<NeonBadge> tone must be one of 'ok' | 'warn' | 'alert' | 'cyan' | 'hot' | 'warm'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='NeonButton'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|variant|size|disabled|icon|style|onClick|key|ref|className|style|children)$/]",
+        "message": "<NeonButton> doesn't accept that prop. Declared props: children, variant, size, disabled, icon, style, onClick."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='NeonButton'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:cool|hot|warm|ghost)$/]",
+        "message": "<NeonButton> variant must be one of 'cool' | 'hot' | 'warm' | 'ghost'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='NeonButton'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg)$/]",
+        "message": "<NeonButton> size must be one of 'sm' | 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='NeonSign'] > JSXAttribute > JSXIdentifier[name!=/^(?:bn|en|color|flicker|align|style|key|ref|className|style|children)$/]",
+        "message": "<NeonSign> doesn't accept that prop. Declared props: bn, en, color, flicker, align, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='NeonSign'] > JSXAttribute[name.name='color'] > Literal[value!=/^(?:cyan|magenta|violet|warm)$/]",
+        "message": "<NeonSign> color must be one of 'cyan' | 'magenta' | 'violet' | 'warm'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='NeonSign'] > JSXAttribute[name.name='align'] > Literal[value!=/^(?:left|center)$/]",
+        "message": "<NeonSign> align must be one of 'left' | 'center'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ScanFrame'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|accent|label|sweep|style|key|ref|className|style|children)$/]",
+        "message": "<ScanFrame> doesn't accept that prop. Declared props: children, accent, label, sweep, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ScanFrame'] > JSXAttribute[name.name='accent'] > Literal[value!=/^(?:cyan|magenta|violet|warm)$/]",
+        "message": "<ScanFrame> accent must be one of 'cyan' | 'magenta' | 'violet' | 'warm'."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "GlitchText": {
+        "replaces": []
+      },
+      "HudPanel": {
+        "replaces": []
+      },
+      "NeonBadge": {
+        "replaces": []
+      },
+      "NeonButton": {
+        "replaces": []
+      },
+      "NeonSign": {
+        "replaces": []
+      },
+      "ScanFrame": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--accent-cool",
+      "--accent-hot",
+      "--accent-violet",
+      "--accent-warm",
+      "--bg-base",
+      "--bg-deep",
+      "--border-hairline",
+      "--border-muted",
+      "--box-glow-cyan",
+      "--box-glow-magenta",
+      "--bw-bold",
+      "--bw-hair",
+      "--bw-line",
+      "--chamfer",
+      "--container",
+      "--dur-fast",
+      "--dur-med",
+      "--dur-slow",
+      "--ease-glitch",
+      "--ease-snap",
+      "--focus-ring",
+      "--fog-haze",
+      "--fog-rain",
+      "--fog-steam",
+      "--font-bangla",
+      "--font-display",
+      "--font-mono",
+      "--font-ui",
+      "--fs-body",
+      "--fs-caption",
+      "--fs-display",
+      "--fs-h1",
+      "--fs-h2",
+      "--fs-h3",
+      "--fs-h4",
+      "--fs-hud",
+      "--fs-lead",
+      "--fw-black",
+      "--fw-bold",
+      "--fw-med",
+      "--fw-reg",
+      "--glass-blur",
+      "--glass-border",
+      "--glass-fill",
+      "--glass-fill-warm",
+      "--glow-cyan",
+      "--glow-magenta",
+      "--glow-violet",
+      "--glow-warm",
+      "--grad-fog",
+      "--grad-hud-line",
+      "--grad-night-sky",
+      "--grad-warm-bloom",
+      "--grad-wet-ground",
+      "--gutter",
+      "--hud-inset",
+      "--lh-body",
+      "--lh-snug",
+      "--lh-tight",
+      "--neon-cyan",
+      "--neon-cyan-dim",
+      "--neon-cyan-hi",
+      "--neon-magenta",
+      "--neon-magenta-dim",
+      "--neon-magenta-hi",
+      "--neon-violet",
+      "--night-400",
+      "--night-500",
+      "--night-600",
+      "--night-700",
+      "--night-800",
+      "--night-900",
+      "--r-md",
+      "--r-none",
+      "--r-pill",
+      "--r-sm",
+      "--r-xs",
+      "--scanlines",
+      "--signal-alert",
+      "--signal-ok",
+      "--signal-warn",
+      "--sp-0",
+      "--sp-1",
+      "--sp-10",
+      "--sp-2",
+      "--sp-3",
+      "--sp-4",
+      "--sp-5",
+      "--sp-6",
+      "--sp-7",
+      "--sp-8",
+      "--sp-9",
+      "--surface",
+      "--surface-raised",
+      "--text-body",
+      "--text-display",
+      "--text-h1",
+      "--text-h2",
+      "--text-lead",
+      "--text-muted",
+      "--text-ondark-warm",
+      "--text-primary",
+      "--text-readout",
+      "--text-secondary",
+      "--tracking-display",
+      "--tracking-hud",
+      "--tracking-mono",
+      "--tracking-ui",
+      "--warm-brass",
+      "--warm-bulb",
+      "--warm-clay",
+      "--warm-cream",
+      "--warm-ember",
+      "--z-fog",
+      "--z-hud",
+      "--z-modal",
+      "--z-scene",
+      "--z-signage"
+    ],
+    "tokenKinds": {
+      "--night-900": "color",
+      "--night-800": "color",
+      "--night-700": "color",
+      "--night-600": "color",
+      "--night-500": "color",
+      "--night-400": "color",
+      "--neon-cyan": "color",
+      "--neon-cyan-hi": "color",
+      "--neon-cyan-dim": "color",
+      "--neon-magenta": "color",
+      "--neon-magenta-hi": "color",
+      "--neon-magenta-dim": "color",
+      "--neon-violet": "color",
+      "--warm-bulb": "color",
+      "--warm-ember": "color",
+      "--warm-clay": "color",
+      "--warm-brass": "color",
+      "--warm-cream": "color",
+      "--fog-steam": "color",
+      "--fog-rain": "color",
+      "--fog-haze": "color",
+      "--signal-ok": "color",
+      "--signal-warn": "color",
+      "--signal-alert": "color",
+      "--bg-base": "color",
+      "--bg-deep": "color",
+      "--surface": "color",
+      "--surface-raised": "color",
+      "--border-hairline": "color",
+      "--border-muted": "color",
+      "--text-primary": "font",
+      "--text-secondary": "font",
+      "--text-muted": "font",
+      "--text-ondark-warm": "font",
+      "--accent-cool": "color",
+      "--accent-hot": "color",
+      "--accent-warm": "color",
+      "--accent-violet": "color",
+      "--focus-ring": "color",
+      "--font-display": "font",
+      "--font-ui": "font",
+      "--font-mono": "font",
+      "--font-bangla": "font",
+      "--fs-hud": "spacing",
+      "--fs-caption": "spacing",
+      "--fs-body": "spacing",
+      "--fs-lead": "spacing",
+      "--fs-h4": "spacing",
+      "--fs-h3": "spacing",
+      "--fs-h2": "spacing",
+      "--fs-h1": "spacing",
+      "--fs-display": "spacing",
+      "--fw-reg": "font",
+      "--fw-med": "font",
+      "--fw-bold": "font",
+      "--fw-black": "font",
+      "--lh-tight": "font",
+      "--lh-snug": "font",
+      "--lh-body": "font",
+      "--tracking-display": "font",
+      "--tracking-ui": "font",
+      "--tracking-hud": "font",
+      "--tracking-mono": "font",
+      "--text-display": "font",
+      "--text-h1": "font",
+      "--text-h2": "font",
+      "--text-lead": "font",
+      "--text-body": "font",
+      "--text-readout": "font",
+      "--sp-0": "spacing",
+      "--sp-1": "spacing",
+      "--sp-2": "spacing",
+      "--sp-3": "spacing",
+      "--sp-4": "spacing",
+      "--sp-5": "spacing",
+      "--sp-6": "spacing",
+      "--sp-7": "spacing",
+      "--sp-8": "spacing",
+      "--sp-9": "spacing",
+      "--sp-10": "spacing",
+      "--r-none": "radius",
+      "--r-xs": "spacing",
+      "--r-sm": "spacing",
+      "--r-md": "spacing",
+      "--r-pill": "spacing",
+      "--chamfer": "spacing",
+      "--bw-hair": "spacing",
+      "--bw-line": "spacing",
+      "--bw-bold": "spacing",
+      "--container": "spacing",
+      "--gutter": "spacing",
+      "--hud-inset": "spacing",
+      "--z-scene": "other",
+      "--z-fog": "other",
+      "--z-signage": "other",
+      "--z-hud": "other",
+      "--z-modal": "other",
+      "--glow-cyan": "color",
+      "--glow-magenta": "color",
+      "--glow-warm": "color",
+      "--glow-violet": "color",
+      "--box-glow-cyan": "shadow",
+      "--box-glow-magenta": "shadow",
+      "--glass-fill": "color",
+      "--glass-fill-warm": "color",
+      "--glass-blur": "other",
+      "--glass-border": "other",
+      "--grad-night-sky": "color",
+      "--grad-wet-ground": "color",
+      "--grad-fog": "color",
+      "--grad-warm-bloom": "color",
+      "--grad-hud-line": "color",
+      "--scanlines": "color",
+      "--ease-snap": "other",
+      "--ease-glitch": "other",
+      "--dur-fast": "other",
+      "--dur-med": "other",
+      "--dur-slow": "other"
+    },
+    "fontFamilies": [
+      "Chakra Petch",
+      "Hind Siliguri",
+      "Share Tech Mono",
+      "Tektur"
+    ]
+  }
+}

@@ -1,0 +1,147 @@
+<!-- @dsCard group="HUD Overlays" viewport="1320x760" name="3 HUD overlay concepts" subtitle="Order Terminal · Stall Telemetry · Wayfinder — glitch typography" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>HUD Overlay Concepts</title>
+<link rel="stylesheet" href="../../styles.css" />
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;background:var(--grad-night-sky);color:var(--text-primary);font-family:var(--font-ui);}
+  body::before{content:"";position:fixed;inset:0;background:var(--scanlines);opacity:.4;pointer-events:none;z-index:99;}
+  .page{padding:40px;}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px;border-bottom:1px solid var(--border-hairline);padding-bottom:16px;}
+  .head h1{margin:0;font:var(--fw-bold) 13px var(--font-mono);letter-spacing:var(--tracking-hud);text-transform:uppercase;color:var(--text-secondary);}
+  .head .v{font:var(--fw-bold) 11px var(--font-mono);letter-spacing:var(--tracking-mono);color:var(--text-muted);}
+  .row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start;}
+  .concept-label{font:var(--fw-bold) 11px var(--font-mono);letter-spacing:var(--tracking-hud);text-transform:uppercase;color:var(--neon-cyan);margin:0 0 12px 2px;}
+  .gt{position:relative;display:inline-block;font:var(--fw-black) 30px/1 var(--font-display);letter-spacing:-.01em;color:var(--text-primary);}
+  .gt .g{position:absolute;inset:0;mix-blend-mode:screen;animation:glitch-shift 1000ms steps(2) infinite;}
+  .gt .g.c{color:var(--neon-cyan);transform:translateX(-2px);}
+  .gt .g.m{color:var(--neon-magenta);transform:translateX(2px);animation-delay:130ms;}
+  .read{font:var(--fw-reg) 13px/1.9 var(--font-mono);color:var(--text-secondary);letter-spacing:var(--tracking-mono);}
+  .read b{color:var(--neon-cyan);}
+  .row-line{display:flex;justify-content:space-between;border-bottom:1px dashed var(--border-hairline);padding:5px 0;}
+  .gauge{height:6px;background:var(--night-600);border-radius:var(--r-pill);overflow:hidden;margin-top:4px;}
+  .gauge i{display:block;height:100%;border-radius:var(--r-pill);}
+  .menu-item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border-hairline);}
+  .menu-item .nm{display:flex;flex-direction:column;gap:2px;}
+  .menu-item .bn{font:var(--fw-bold) 16px var(--font-bangla);color:var(--text-primary);}
+  .menu-item .en{font:11px var(--font-mono);letter-spacing:var(--tracking-mono);color:var(--text-muted);text-transform:uppercase;}
+  .menu-item .pr{font:var(--fw-bold) 15px var(--font-mono);color:var(--warm-bulb);text-shadow:var(--glow-warm);}
+  .crosshair{position:relative;height:150px;border:1px solid rgba(0,229,255,.2);background:
+     linear-gradient(rgba(0,229,255,.06) 1px,transparent 1px) 0 0/100% 25px,
+     linear-gradient(90deg,rgba(0,229,255,.06) 1px,transparent 1px) 0 0/25px 100%,
+     radial-gradient(circle at 62% 44%,rgba(255,30,142,.25),transparent 30%);
+     overflow:hidden;}
+  .crosshair .pin{position:absolute;left:62%;top:44%;width:14px;height:14px;transform:translate(-50%,-50%);border:2px solid var(--neon-magenta);border-radius:50%;box-shadow:var(--glow-magenta);}
+  .crosshair .pin::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;background:var(--neon-magenta);border-radius:50%;transform:translate(-50%,-50%);}
+  .crosshair .vline,.crosshair .hline{position:absolute;background:rgba(0,229,255,.4);}
+  .crosshair .vline{left:62%;top:0;bottom:0;width:1px;}
+  .crosshair .hline{top:44%;left:0;right:0;height:1px;}
+  .actions{display:flex;gap:10px;margin-top:14px;}
+  #m{display:contents;}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head">
+    <h1>HUD Overlay Concepts // Glitch Typography Set</h1>
+    <div class="v">NEON-CHA · v0.1 · 2089</div>
+  </div>
+  <div class="row" id="m"></div>
+</div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel">
+  const NS = window.NeonChaStallDesignSystem_faa736 || {};
+  const { HudPanel, NeonButton, NeonBadge, ScanFrame } = NS;
+  const Glitch = ({children}) => (
+    <span className="gt"><span className="g c">{children}</span><span className="g m">{children}</span><span style={{position:'relative'}}>{children}</span></span>
+  );
+
+  /* 1 — ORDER TERMINAL */
+  function OrderTerminal(){
+    return (
+      <div>
+        <p className="concept-label">01 // Order Terminal</p>
+        <HudPanel label="ORDER // STALL-04" accent="cyan" status="LIVE" scan>
+          <Glitch>চা MENU</Glitch>
+          <div style={{marginTop:14}}>
+            {[['দুধ চা','Milk Cha','৳10'],['লাল চা','Red Cha','৳8'],['মালাই চা','Malai Cha','৳20'],['বিস্কুট','Biscuit','৳5']].map((m,i)=>(
+              <div className="menu-item" key={i}>
+                <div className="nm"><span className="bn">{m[0]}</span><span className="en">{m[1]}</span></div>
+                <span className="pr">{m[2]}</span>
+              </div>
+            ))}
+          </div>
+          <div className="actions">
+            <NeonButton variant="cool" size="sm" icon="+">Add</NeonButton>
+            <NeonButton variant="hot" size="sm">Checkout · ৳43</NeonButton>
+          </div>
+        </HudPanel>
+      </div>
+    );
+  }
+
+  /* 2 — STALL TELEMETRY */
+  function Telemetry(){
+    const G = ({label,val,pct,c}) => (
+      <div style={{marginBottom:12}}>
+        <div className="row-line" style={{border:'none',padding:'0 0 2px'}}>
+          <span style={{font:'11px var(--font-mono)',letterSpacing:'.1em',color:'var(--text-muted)',textTransform:'uppercase'}}>{label}</span>
+          <span style={{font:'var(--fw-bold) 12px var(--font-mono)',color:c}}>{val}</span>
+        </div>
+        <div className="gauge"><i style={{width:pct+'%',background:c,boxShadow:`0 0 10px ${c}`}}/></div>
+      </div>
+    );
+    return (
+      <div>
+        <p className="concept-label">02 // Stall Telemetry</p>
+        <HudPanel label="DIAGNOSTIC // KETTLE" accent="magenta" status="NOMINAL">
+          <Glitch>96°C</Glitch>
+          <div style={{display:'flex',gap:6,margin:'12px 0 16px',flexWrap:'wrap'}}>
+            <NeonBadge tone="ok">Boil OK</NeonBadge>
+            <NeonBadge tone="warn">Milk Low</NeonBadge>
+            <NeonBadge tone="cyan">Bulb 40W</NeonBadge>
+          </div>
+          <G label="Kettle Temp" val="96°C" pct={92} c="var(--signal-alert)" />
+          <G label="Water Level" val="62%" pct={62} c="var(--neon-cyan)" />
+          <G label="Milk Stock" val="18%" pct={18} c="var(--signal-warn)" />
+          <G label="Queue Load" val="07 cups" pct={70} c="var(--neon-magenta)" />
+        </HudPanel>
+      </div>
+    );
+  }
+
+  /* 3 — WAYFINDER */
+  function Wayfinder(){
+    return (
+      <div>
+        <p className="concept-label">03 // Wayfinder</p>
+        <HudPanel label="LOCATE // SECTOR-07" accent="violet" status="TRACKING" scan>
+          <Glitch>খোঁজো</Glitch>
+          <div style={{marginTop:14}} className="crosshair">
+            <span className="vline"/><span className="hline"/><span className="pin"/>
+            <span style={{position:'absolute',left:'64%',top:'30%',font:'10px var(--font-mono)',color:'var(--neon-magenta)',letterSpacing:'.1em'}}>STALL-04</span>
+          </div>
+          <div className="read" style={{marginTop:12}}>
+            <div className="row-line"><span>DISTANCE</span><b>240 M</b></div>
+            <div className="row-line"><span>BEARING</span><b>NE · 41°</b></div>
+            <div className="row-line" style={{border:'none'}}><span>ETA · ON FOOT</span><b>3 MIN</b></div>
+          </div>
+          <div className="actions">
+            <NeonButton variant="warm" size="sm" icon="◎">Navigate</NeonButton>
+          </div>
+        </HudPanel>
+      </div>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('m')).render(<><OrderTerminal/><Telemetry/><Wayfinder/></>);
+</script>
+</body>
+</html>

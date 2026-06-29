@@ -1,0 +1,17 @@
+<!-- @dsCard group="Type" viewport="700x200" name="Display / Glitch" subtitle="Tektur — hero headlines with RGB-split treatment" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"/>
+<link rel="stylesheet" href="../styles.css"/>
+<style>
+ html,body{margin:0;background:var(--night-900);font-family:var(--font-ui);}
+ .wrap{padding:22px;background:var(--scanlines);}
+ .g{position:relative;display:inline-block;font:var(--fw-black) 76px/.95 var(--font-display);color:var(--text-primary);letter-spacing:-.01em;}
+ .g .a,.g .b{position:absolute;inset:0;mix-blend-mode:screen;animation:glitch-shift 900ms steps(2) infinite;}
+ .g .a{color:var(--neon-cyan);transform:translateX(-2px);}
+ .g .b{color:var(--neon-magenta);transform:translateX(2px);animation-delay:120ms;}
+ .meta{margin-top:14px;font:var(--text-readout);color:var(--text-muted);letter-spacing:.1em;}
+</style></head><body>
+ <div class="wrap">
+  <div class="g"><span class="a">NEON CHA</span><span class="b">NEON CHA</span><span style="position:relative">NEON CHA</span></div>
+  <div class="meta">TEKTUR 900 · 76px · var(--text-display) · tracking −0.01em</div>
+ </div>
+</body></html>

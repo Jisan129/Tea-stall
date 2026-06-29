@@ -1,0 +1,17 @@
+<!-- @dsCard group="Colors" viewport="700x180" name="Neon core" subtitle="Cyan + magenta + violet — the cold street signage" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"/>
+<link rel="stylesheet" href="../styles.css"/>
+<style>
+ html,body{margin:0;background:var(--night-900);font-family:var(--font-mono);}
+ .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;}
+ .sw{height:128px;border-radius:var(--r-sm);display:flex;flex-direction:column;justify-content:flex-end;padding:12px;position:relative;overflow:hidden;}
+ .sw b{font:var(--fw-bold) 15px var(--font-ui);color:#05080d;letter-spacing:.02em;}
+ .sw span{font-size:11px;color:rgba(5,8,13,.78);letter-spacing:.06em;}
+ .glow{position:absolute;inset:0;}
+</style></head><body>
+ <div class="grid">
+  <div class="sw" style="background:var(--neon-cyan);box-shadow:var(--glow-cyan)"><b>NEON CYAN</b><span>#00E5FF · --neon-cyan</span></div>
+  <div class="sw" style="background:var(--neon-magenta);box-shadow:var(--glow-magenta)"><b>NEON MAGENTA</b><span>#FF1E8E · --neon-magenta</span></div>
+  <div class="sw" style="background:var(--neon-violet);box-shadow:var(--glow-violet)"><b>NEON VIOLET</b><span>#9D5BFF · --neon-violet</span></div>
+ </div>
+</body></html>

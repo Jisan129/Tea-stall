@@ -1,0 +1,44 @@
+/* ── Typography ────────────────────────────────────────────────────────────
+   Headlines glitch + condense (Tektur), UI is angular techno (Chakra Petch),
+   readouts are terminal mono (Share Tech Mono), signage carries Bangla.
+*/
+:root {
+  --font-display: 'Tektur', 'Chakra Petch', system-ui, sans-serif;
+  --font-ui: 'Chakra Petch', system-ui, sans-serif;
+  --font-mono: 'Share Tech Mono', ui-monospace, monospace;
+  --font-bangla: 'Hind Siliguri', 'Chakra Petch', system-ui, sans-serif;
+
+  /* Type scale (1.250 major-third, 16px base) */
+  --fs-hud: 11px;     /* micro HUD labels */
+  --fs-caption: 13px;
+  --fs-body: 16px;
+  --fs-lead: 20px;
+  --fs-h4: 25px;
+  --fs-h3: 31px;
+  --fs-h2: 44px;
+  --fs-h1: 62px;
+  --fs-display: 92px; /* hero glitch headline */
+
+  /* Weights */
+  --fw-reg: 400; /* @kind font */
+  --fw-med: 500; /* @kind font */
+  --fw-bold: 700; /* @kind font */
+  --fw-black: 900; /* @kind font */
+
+  /* Line + tracking */
+  --lh-tight: 0.98; /* @kind font */
+  --lh-snug: 1.18; /* @kind font */
+  --lh-body: 1.55; /* @kind font */
+  --tracking-display: -0.01em; /* @kind font */
+  --tracking-ui: 0.02em; /* @kind font */
+  --tracking-hud: 0.34em; /* @kind font */
+  --tracking-mono: 0.08em; /* @kind font */
+
+  /* Semantic roles */
+  --text-display: var(--fw-black) var(--fs-display)/var(--lh-tight) var(--font-display);
+  --text-h1: var(--fw-bold) var(--fs-h1)/var(--lh-tight) var(--font-display);
+  --text-h2: var(--fw-bold) var(--fs-h2)/var(--lh-snug) var(--font-display);
+  --text-lead: var(--fw-reg) var(--fs-lead)/var(--lh-body) var(--font-ui);
+  --text-body: var(--fw-reg) var(--fs-body)/var(--lh-body) var(--font-ui);
+  --text-readout: var(--fw-reg) var(--fs-caption)/1.4 var(--font-mono);
+}

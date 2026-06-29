@@ -1,0 +1,191 @@
+<!-- @dsCard group="Hero" viewport="1280x680" name="Cyberpunk Cha Stall — Hero" subtitle="Full website hero scene: neon stall, fog, wet ground, HUD title" -->
+<!-- @startingPoint section="Hero" subtitle="Cyberpunk tea-stall website hero" viewport="1440x860" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Neon Cha — Hero</title>
+<link rel="stylesheet" href="../../styles.css" />
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;background:#000;color:var(--text-primary);font-family:var(--font-ui);overflow:hidden;}
+  #stage{position:relative;width:100%;height:100vh;min-height:760px;overflow:hidden;background:var(--grad-night-sky);}
+
+  /* ── distant neon skyline (abstract blocks) ───────────────────────── */
+  .skyline{position:absolute;left:0;right:0;bottom:34%;height:42%;display:flex;align-items:flex-end;gap:10px;padding:0 4%;opacity:.55;filter:blur(.4px);}
+  .tower{flex:1;background:linear-gradient(180deg,#0c1626,#070b14);border-top:2px solid;position:relative;}
+  .tower::before{content:"";position:absolute;left:18%;top:8%;width:8%;height:80%;background:currentColor;opacity:.5;box-shadow:0 0 12px currentColor;}
+  .bokeh{position:absolute;border-radius:50%;filter:blur(8px);opacity:.5;}
+
+  /* ── volumetric fog ───────────────────────────────────────────────── */
+  .fog{position:absolute;left:0;right:0;pointer-events:none;}
+  .fog-far{bottom:30%;height:30%;background:var(--grad-fog);opacity:.7;}
+  .fog-low{bottom:0;height:34%;background:linear-gradient(0deg,rgba(166,186,206,.22),transparent);mix-blend-mode:screen;}
+
+  /* ── the stall: warm bulb bloom + tin roof ────────────────────────── */
+  .stall{position:absolute;left:50%;bottom:23%;transform:translateX(-50%);width:min(540px,42vw);z-index:var(--z-signage);}
+  .roof{height:34px;background:repeating-linear-gradient(90deg,#1a2230 0 7px,#0e131f 7px 14px);border-bottom:2px solid var(--warm-brass);box-shadow:0 6px 26px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,180,84,.18);transform:perspective(420px) rotateX(34deg);}
+  .bulb-bloom{position:absolute;left:50%;top:60%;transform:translate(-50%,-30%);width:120%;height:240px;background:var(--grad-warm-bloom);pointer-events:none;mix-blend-mode:screen;}
+  .render-slot{position:relative;margin-top:-6px;z-index:2;}
+  image-slot{display:block;opacity:.92;}
+
+  /* ── wet ground reflection ────────────────────────────────────────── */
+  .ground{position:absolute;left:0;right:0;bottom:0;height:30%;background:
+     linear-gradient(180deg,var(--night-800),var(--night-900)),
+     var(--grad-wet-ground);}
+  .reflect{position:absolute;left:50%;bottom:0;transform:translateX(-50%) scaleY(-1);width:min(620px,46vw);height:120px;background:var(--grad-warm-bloom);filter:blur(10px);opacity:.5;mix-blend-mode:screen;}
+  .reflect.cyan{transform:translate(-180%,0) scaleY(-1);background:radial-gradient(60% 60% at 50% 50%,rgba(0,229,255,.4),transparent 70%);}
+  .reflect.mag{transform:translate(180%,0) scaleY(-1);background:radial-gradient(60% 60% at 50% 50%,rgba(255,30,142,.4),transparent 70%);}
+
+  /* ── rain ─────────────────────────────────────────────────────────── */
+  .rain{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:var(--z-fog);opacity:.5;}
+  .rain i{position:absolute;top:-12%;width:1px;height:64px;background:linear-gradient(180deg,transparent,rgba(166,186,206,.6));animation:fall linear infinite;}
+  @keyframes fall{to{transform:translateY(130vh);}}
+
+  /* ── signage ──────────────────────────────────────────────────────── */
+  .sign{position:absolute;z-index:var(--z-signage);animation:neon-flicker 5s steps(2) infinite;}
+  .sign .bn{display:block;font:var(--fw-bold) 1em/1 var(--font-bangla);}
+  .sign .en{display:block;font:var(--fw-med) .26em var(--font-ui);letter-spacing:var(--tracking-hud);text-transform:uppercase;margin-top:4px;}
+  .s-cha{left:9%;top:16%;font-size:64px;color:var(--neon-cyan);text-shadow:var(--glow-cyan);transform:rotate(-3deg);}
+  .s-bis{right:8%;top:20%;font-size:42px;color:var(--neon-magenta);text-shadow:var(--glow-magenta);text-align:right;}
+  .s-open{right:7%;bottom:33%;font-size:26px;color:var(--neon-violet);text-shadow:var(--glow-violet);}
+
+  /* ── HUD overlay ──────────────────────────────────────────────────── */
+  .hud{position:absolute;inset:0;z-index:var(--z-hud);pointer-events:none;}
+  .hud > *{pointer-events:auto;}
+  .topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px 34px;}
+  .brand{display:flex;align-items:center;gap:12px;font:var(--fw-bold) 13px var(--font-mono);letter-spacing:var(--tracking-hud);text-transform:uppercase;color:var(--text-secondary);}
+  .brand .mark{width:12px;height:12px;background:var(--neon-cyan);box-shadow:var(--glow-cyan);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);}
+  nav{display:flex;gap:26px;font:var(--fw-med) 12px var(--font-ui);letter-spacing:var(--tracking-hud);text-transform:uppercase;}
+  nav a{color:var(--text-muted);text-decoration:none;transition:color var(--dur-fast);}
+  nav a:hover{color:var(--neon-cyan);text-shadow:var(--glow-cyan);}
+
+  .center{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);text-align:center;width:min(820px,90vw);}
+  .kicker{font:var(--fw-bold) 12px var(--font-mono);letter-spacing:var(--tracking-hud);text-transform:uppercase;color:var(--neon-cyan);margin-bottom:18px;}
+  .title{position:relative;display:inline-block;font:var(--fw-black) clamp(44px,7.5vw,96px)/.92 var(--font-display);letter-spacing:-.01em;}
+  .title .g{position:absolute;inset:0;mix-blend-mode:screen;animation:glitch-shift 1100ms steps(2) infinite;}
+  .title .g.c{color:var(--neon-cyan);transform:translateX(-3px);}
+  .title .g.m{color:var(--neon-magenta);transform:translateX(3px);animation-delay:140ms;}
+  .sub{margin:22px auto 0;max-width:540px;font:var(--fw-reg) 18px/1.6 var(--font-ui);color:var(--text-secondary);}
+  .cta{display:flex;gap:16px;justify-content:center;margin-top:30px;}
+
+  .corner{position:absolute;font:var(--fw-bold) 11px/1.7 var(--font-mono);letter-spacing:var(--tracking-mono);text-transform:uppercase;color:var(--text-muted);}
+  .corner b{color:var(--neon-cyan);}
+  .c-bl{left:34px;bottom:26px;}
+  .c-br{right:34px;bottom:26px;text-align:right;}
+  .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--signal-ok);box-shadow:0 0 8px var(--signal-ok);margin-right:6px;animation:hud-blink 1.6s steps(2) infinite;}
+
+  .scan{position:absolute;inset:0;background:var(--scanlines);z-index:var(--z-hud);pointer-events:none;opacity:.5;}
+  .vig{position:absolute;inset:0;pointer-events:none;z-index:var(--z-hud);box-shadow:inset 0 0 240px 60px rgba(0,0,0,.7);}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- skyline -->
+  <div class="skyline" id="skyline"></div>
+
+  <!-- fog -->
+  <div class="fog fog-far"></div>
+
+  <!-- rain -->
+  <div class="rain" id="rain"></div>
+
+  <!-- signage -->
+  <div class="sign s-cha"><span class="bn">নিয়ন চা</span><span class="en">Neon Cha · 24 Hr</span></div>
+  <div class="sign s-bis"><span class="bn">বিস্কুট</span><span class="en">Biscuit Jar</span></div>
+  <div class="sign s-open"><span class="bn">খোলা</span><span class="en">Open</span></div>
+
+  <!-- the stall + render slot -->
+  <div class="stall">
+    <div class="roof"></div>
+    <div class="bulb-bloom"></div>
+    <div class="render-slot">
+      <image-slot id="cha-render" style="width:100%;height:300px" shape="rect"
+        placeholder="◢ DROP 3D STALL RENDER ◣"></image-slot>
+    </div>
+  </div>
+
+  <!-- ground + reflections -->
+  <div class="fog fog-low"></div>
+  <div class="ground">
+    <div class="reflect"></div>
+    <div class="reflect cyan"></div>
+    <div class="reflect mag"></div>
+  </div>
+
+  <!-- HUD -->
+  <div class="hud">
+    <div class="topbar">
+      <div class="brand"><span class="mark"></span>NEON CHA // SECTOR-07</div>
+      <nav>
+        <a href="#">Menu</a><a href="#">The Stall</a><a href="#">Lore</a><a href="#">Find Us</a>
+      </nav>
+      <div id="cta-top"></div>
+    </div>
+
+    <div class="center">
+      <div class="kicker">// Last analog stall on a wet street</div>
+      <div class="title">
+        <span class="g c">এক কাপ চা</span><span class="g m">এক কাপ চা</span><span style="position:relative">এক কাপ চা</span>
+      </div>
+      <p class="sub">Warm bulb inside. Cold neon outside. A clay stove, an aluminium kettle, and rain on the tin roof — rendered for the year 2089.</p>
+      <div class="cta" id="cta-main"></div>
+    </div>
+
+    <div class="corner c-bl"><div><span class="dot"></span>STALL ONLINE</div>KETTLE <b>96°C</b> · QUEUE <b>07</b><br/>RAIN <b>HEAVY</b> · FOG <b>0.62</b></div>
+    <div class="corner c-br">LAT <b>23.81° N</b><br/>LON <b>90.41° E</b><br/>FRAME <b>01 / 04</b></div>
+  </div>
+
+  <div class="scan"></div>
+  <div class="vig"></div>
+</div>
+
+<script src="image-slot.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel">
+  const NS = window.NeonChaStallDesignSystem_faa736 || {};
+  const { NeonButton } = NS;
+  if (NeonButton) {
+    ReactDOM.createRoot(document.getElementById('cta-top')).render(<NeonButton variant="ghost" size="sm">Order ▸</NeonButton>);
+    ReactDOM.createRoot(document.getElementById('cta-main')).render(
+      <>
+        <NeonButton variant="cool" size="lg" icon="▸">Order Cha</NeonButton>
+        <NeonButton variant="hot" size="lg">Enter the Stall</NeonButton>
+      </>
+    );
+  }
+
+  // skyline towers
+  const sky = document.getElementById('skyline');
+  const cols = ['var(--neon-cyan)','var(--neon-magenta)','var(--neon-violet)','var(--warm-bulb)'];
+  for (let i=0;i<14;i++){
+    const t=document.createElement('div');t.className='tower';
+    t.style.height=(28+Math.random()*72)+'%';
+    t.style.color=cols[i%cols.length];
+    sky.appendChild(t);
+  }
+  for (let i=0;i<8;i++){
+    const b=document.createElement('div');b.className='bokeh';
+    const s=8+Math.random()*22;b.style.width=s+'px';b.style.height=s+'px';
+    b.style.left=(Math.random()*100)+'%';b.style.top=(10+Math.random()*40)+'%';
+    b.style.background=cols[i%cols.length];
+    document.getElementById('stage').appendChild(b);
+  }
+  // rain
+  const rain=document.getElementById('rain');
+  for(let i=0;i<70;i++){
+    const r=document.createElement('i');
+    r.style.left=(Math.random()*100)+'%';
+    r.style.animationDuration=(0.5+Math.random()*0.5)+'s';
+    r.style.animationDelay=(-Math.random()*2)+'s';
+    r.style.opacity=0.3+Math.random()*0.5;
+    rain.appendChild(r);
+  }
+</script>
+</body>
+</html>

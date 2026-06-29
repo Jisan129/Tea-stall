@@ -1,0 +1,398 @@
+/* Hero section — pixel-faithful port of ui_kits/hero/index.html */
+
+.hero-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 760px;
+  overflow: hidden;
+  background: var(--grad-night-sky);
+}
+
+/* ── Distant neon skyline ──────────────────────────────────────────────────── */
+.hero-skyline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 34%;
+  height: 42%;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 0 4%;
+  opacity: 0.55;
+  filter: blur(0.4px);
+}
+
+.hero-tower {
+  flex: 1;
+  background: linear-gradient(180deg, #0c1626, #070b14);
+  border-top: 2px solid;
+  position: relative;
+}
+
+.hero-tower::before {
+  content: "";
+  position: absolute;
+  left: 18%;
+  top: 8%;
+  width: 8%;
+  height: 80%;
+  background: currentColor;
+  opacity: 0.5;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.hero-bokeh {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(8px);
+  opacity: 0.5;
+}
+
+/* ── Volumetric fog ────────────────────────────────────────────────────────── */
+.hero-fog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.hero-fog-far {
+  bottom: 30%;
+  height: 30%;
+  background: var(--grad-fog);
+  opacity: 0.7;
+}
+
+.hero-fog-low {
+  bottom: 0;
+  height: 34%;
+  background: linear-gradient(0deg, rgba(166, 186, 206, 0.22), transparent);
+  mix-blend-mode: screen;
+}
+
+/* ── Stall: warm bulb bloom + tin roof ────────────────────────────────────── */
+.hero-stall {
+  position: absolute;
+  left: 50%;
+  bottom: 23%;
+  transform: translateX(-50%);
+  width: min(540px, 42vw);
+  z-index: var(--z-signage);
+}
+
+.hero-roof {
+  height: 34px;
+  background: repeating-linear-gradient(90deg, #1a2230 0 7px, #0e131f 7px 14px);
+  border-bottom: 2px solid var(--warm-brass);
+  box-shadow: 0 6px 26px rgba(0, 0, 0, 0.6), inset 0 2px 0 rgba(255, 180, 84, 0.18);
+  transform: perspective(420px) rotateX(34deg);
+}
+
+.hero-bulb-bloom {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  transform: translate(-50%, -30%);
+  width: 120%;
+  height: 240px;
+  background: var(--grad-warm-bloom);
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.hero-render-slot {
+  position: relative;
+  margin-top: -6px;
+  z-index: 2;
+}
+
+.hero-render-img {
+  display: block;
+  width: 100%;
+  opacity: 0.92;
+}
+
+.hero-render-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 300px;
+  background: rgba(8, 12, 20, 0.4);
+  border: 1px solid rgba(0, 229, 255, 0.12);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: rgba(0, 229, 255, 0.28);
+  text-transform: uppercase;
+}
+
+/* ── Wet ground reflection ─────────────────────────────────────────────────── */
+.hero-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30%;
+  background: linear-gradient(180deg, var(--night-800), var(--night-900)),
+              var(--grad-wet-ground);
+}
+
+.hero-reflect {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%) scaleY(-1);
+  width: min(620px, 46vw);
+  height: 120px;
+  background: var(--grad-warm-bloom);
+  filter: blur(10px);
+  opacity: 0.5;
+  mix-blend-mode: screen;
+}
+
+.hero-reflect-cyan {
+  transform: translate(-180%, 0) scaleY(-1);
+  background: radial-gradient(60% 60% at 50% 50%, rgba(0, 229, 255, 0.4), transparent 70%);
+}
+
+.hero-reflect-mag {
+  transform: translate(180%, 0) scaleY(-1);
+  background: radial-gradient(60% 60% at 50% 50%, rgba(255, 30, 142, 0.4), transparent 70%);
+}
+
+/* ── CSS rain ──────────────────────────────────────────────────────────────── */
+.hero-rain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: var(--z-fog);
+  opacity: 0.5;
+}
+
+.hero-rain i {
+  position: absolute;
+  top: -12%;
+  width: 1px;
+  height: 64px;
+  background: linear-gradient(180deg, transparent, rgba(166, 186, 206, 0.6));
+  animation: hero-fall linear infinite;
+}
+
+@keyframes hero-fall {
+  to { transform: translateY(130vh); }
+}
+
+/* ── Floating signage ──────────────────────────────────────────────────────── */
+.hero-sign {
+  position: absolute;
+  z-index: var(--z-signage);
+  animation: neon-flicker 5s steps(2) infinite;
+}
+
+.hero-sign .sign-bn {
+  display: block;
+  font: var(--fw-bold) 1em/1 var(--font-bangla);
+}
+
+.hero-sign .sign-en {
+  display: block;
+  font: var(--fw-med) 0.26em var(--font-ui);
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.hero-s-cha {
+  left: 9%;
+  top: 16%;
+  font-size: 64px;
+  color: var(--neon-cyan);
+  text-shadow: var(--glow-cyan);
+  transform: rotate(-3deg);
+}
+
+.hero-s-bis {
+  right: 8%;
+  top: 20%;
+  font-size: 42px;
+  color: var(--neon-magenta);
+  text-shadow: var(--glow-magenta);
+  text-align: right;
+}
+
+.hero-s-open {
+  right: 7%;
+  bottom: 33%;
+  font-size: 26px;
+  color: var(--neon-violet);
+  text-shadow: var(--glow-violet);
+}
+
+/* ── HUD overlay ───────────────────────────────────────────────────────────── */
+.hero-hud {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-hud);
+  pointer-events: none;
+}
+
+.hero-hud > * {
+  pointer-events: auto;
+}
+
+.hero-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 34px;
+}
+
+.hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: var(--fw-bold) 13px var(--font-mono);
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.hero-brand-mark {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  flex-shrink: 0;
+}
+
+.hero-nav {
+  display: flex;
+  gap: 26px;
+  font: var(--fw-med) 12px var(--font-ui);
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+}
+
+.hero-nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--dur-fast);
+}
+
+.hero-nav a:hover {
+  color: var(--neon-cyan);
+  text-shadow: var(--glow-cyan);
+}
+
+.hero-center {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: min(820px, 90vw);
+}
+
+.hero-kicker {
+  font: var(--fw-bold) 12px var(--font-mono);
+  letter-spacing: var(--tracking-hud);
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+  margin-bottom: 18px;
+}
+
+.hero-sub {
+  margin: 22px auto 0;
+  max-width: 540px;
+  font: var(--fw-reg) 18px/1.6 var(--font-ui);
+  color: var(--text-secondary);
+}
+
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.hero-corner {
+  position: absolute;
+  font: var(--fw-bold) 11px/1.7 var(--font-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero-corner b {
+  color: var(--neon-cyan);
+}
+
+.hero-c-bl {
+  left: 34px;
+  bottom: 26px;
+}
+
+.hero-c-br {
+  right: 34px;
+  bottom: 26px;
+  text-align: right;
+}
+
+.hero-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal-ok);
+  box-shadow: 0 0 8px var(--signal-ok);
+  margin-right: 6px;
+  animation: hud-blink 1.6s steps(2) infinite;
+}
+
+/* ── CRT overlays ──────────────────────────────────────────────────────────── */
+.hero-scan {
+  position: absolute;
+  inset: 0;
+  background: var(--scanlines);
+  z-index: var(--z-hud);
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.hero-vig {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-hud);
+  box-shadow: inset 0 0 240px 60px rgba(0, 0, 0, 0.7);
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero-s-cha { font-size: 48px; }
+  .hero-s-bis { font-size: 32px; }
+  .hero-nav { gap: 16px; }
+  .hero-stall { width: min(400px, 56vw); }
+}
+
+@media (max-width: 639px) {
+  .hero-topbar { padding: 14px 16px; }
+  .hero-nav { display: none; }
+  .hero-s-cha { left: 4%; top: 12%; font-size: 36px; }
+  .hero-s-bis { right: 4%; font-size: 26px; }
+  .hero-s-open { right: 4%; font-size: 18px; }
+  .hero-stall { width: 70vw; }
+  .hero-cta { flex-direction: column; align-items: center; }
+  .hero-c-bl { left: 16px; bottom: 16px; }
+  .hero-c-br { right: 16px; bottom: 16px; }
+}

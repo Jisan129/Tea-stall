@@ -1,0 +1,71 @@
+<!-- @dsCard group="Components" viewport="700x620" name="HUD primitives" subtitle="Glitch text · neon buttons · signs · panels · badges · scan frames" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../styles.css" />
+<style>
+  html,body{margin:0;background:var(--grad-night-sky);color:var(--text-primary);font-family:var(--font-ui);}
+  .wrap{padding:22px;display:flex;flex-direction:column;gap:20px;background:var(--scanlines);}
+  .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
+  .lbl{font:var(--fw-bold) var(--fs-hud)/1 var(--font-mono);letter-spacing:var(--tracking-hud);text-transform:uppercase;color:var(--text-muted);width:100%;}
+</style>
+</head>
+<body>
+<div class="wrap" id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<script type="text/babel">
+  const { GlitchText, NeonButton, NeonSign, HudPanel, NeonBadge, ScanFrame } = window.NeonChaStallDesignSystem_faa736;
+  const L = ({children}) => <div className="lbl">{children}</div>;
+  function Demo(){
+    return (
+      <>
+        <L>GlitchText</L>
+        <div className="row"><GlitchText size="46px" intensity="high">নিয়ন চা // NEON CHA</GlitchText></div>
+
+        <L>NeonButton</L>
+        <div className="row">
+          <NeonButton variant="cool" icon="▸">Order Cha</NeonButton>
+          <NeonButton variant="hot">Signal</NeonButton>
+          <NeonButton variant="warm" size="sm">Refill</NeonButton>
+          <NeonButton variant="ghost">Cancel</NeonButton>
+          <NeonButton variant="cool" disabled>Offline</NeonButton>
+        </div>
+
+        <L>NeonSign</L>
+        <div className="row" style={{fontSize:'26px',gap:'34px'}}>
+          <NeonSign bn="চা" en="Cha · 24hr" color="cyan" />
+          <NeonSign bn="বিস্কুট" en="Biscuit Jar" color="magenta" />
+          <NeonSign bn="ধোঁয়া" en="Steam" color="warm" />
+        </div>
+
+        <L>NeonBadge</L>
+        <div className="row">
+          <NeonBadge tone="ok">Nominal</NeonBadge>
+          <NeonBadge tone="warn">Low Stock</NeonBadge>
+          <NeonBadge tone="alert" solid>Signal Lost</NeonBadge>
+          <NeonBadge tone="cyan">Cyan</NeonBadge>
+          <NeonBadge tone="hot" solid>Hot</NeonBadge>
+        </div>
+
+        <L>HudPanel + ScanFrame</L>
+        <div className="row" style={{alignItems:'stretch'}}>
+          <HudPanel label="STALL // 04" accent="magenta" status="LIVE" scan style={{flex:'1 1 240px'}}>
+            <div style={{font:'var(--text-readout)',color:'var(--text-secondary)',lineHeight:1.7}}>
+              KETTLE TEMP ··· 96°C<br/>QUEUE ········· 07<br/>BULB ·········· 40W / WARM
+            </div>
+          </HudPanel>
+          <ScanFrame accent="cyan" label="TARGET // KETTLE" style={{flex:'0 0 180px'}}>
+            <div style={{width:'180px',height:'120px',background:'var(--grad-warm-bloom)',display:'grid',placeItems:'center',font:'var(--fw-black) 40px var(--font-mono)',color:'var(--warm-bulb)'}}>96°</div>
+          </ScanFrame>
+        </div>
+      </>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body>
+</html>

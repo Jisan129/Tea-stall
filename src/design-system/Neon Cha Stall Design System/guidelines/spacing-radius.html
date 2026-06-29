@@ -1,0 +1,17 @@
+<!-- @dsCard group="Spacing" viewport="700x170" name="Radius & chamfer" subtitle="Tight radii + the signature corner chamfer" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"/>
+<link rel="stylesheet" href="../styles.css"/>
+<style>
+ html,body{margin:0;background:var(--night-800);font-family:var(--font-mono);}
+ .wrap{padding:22px;display:flex;gap:20px;align-items:center;}
+ .box{width:96px;height:96px;background:var(--surface-raised);border:2px solid var(--neon-cyan);display:grid;place-items:center;color:var(--text-secondary);font-size:11px;box-shadow:var(--box-glow-cyan);}
+ .t{font-size:10px;color:var(--text-muted);text-align:center;margin-top:8px;}
+ .col{display:flex;flex-direction:column;align-items:center;}
+</style></head><body>
+ <div class="wrap">
+  <div class="col"><div class="box" style="border-radius:var(--r-xs)">2px</div><div class="t">--r-xs</div></div>
+  <div class="col"><div class="box" style="border-radius:var(--r-sm)">4px</div><div class="t">--r-sm</div></div>
+  <div class="col"><div class="box" style="border-radius:var(--r-md)">8px</div><div class="t">--r-md</div></div>
+  <div class="col"><div class="box" style="clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)">CUT</div><div class="t">--chamfer 10px</div></div>
+ </div>
+</body></html>

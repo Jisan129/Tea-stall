@@ -1,0 +1,79 @@
+/* ── HUD layout ─────────────────────────────────────────────────────────────
+   All sizing uses design-system spacing tokens where possible.
+   Container lives in App.tsx: position:fixed; inset:0; z-10; pointer-events:none.
+   Interactive descendants re-enable pointer-events individually.
+*/
+
+/* Top row: two panels pinned to corners */
+.hud-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--hud-inset);
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* Spacer — transparent to canvas, flex pushes brand block to bottom */
+.hud-mid {
+  flex: 1;
+}
+
+/* Bottom-left brand block */
+.hud-brand {
+  padding: var(--hud-inset) var(--hud-inset) calc(var(--hud-inset) + 10px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  flex-shrink: 0;
+  /* Constrain width so content doesn't sprawl across the canvas */
+  max-width: 420px;
+}
+
+/* Mono HUD readout lines inside panels */
+.hud-readout {
+  font-family: var(--font-mono);
+  font-size: var(--fs-hud);
+  letter-spacing: var(--tracking-mono);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  line-height: 1.7;
+  margin-top: 5px;
+}
+
+/* Tagline below GlitchText */
+.hud-tagline {
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  margin-top: 4px;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+
+/* Tablet: hide the right telemetry panel to reduce clutter */
+@media (max-width: 900px) {
+  .hud-panel-tr {
+    display: none;
+  }
+}
+
+/* Mobile: minimal HUD, brand block centres */
+@media (max-width: 639px) {
+  .hud-top {
+    padding: 10px;
+  }
+
+  .hud-brand {
+    padding: 10px 16px 24px;
+    max-width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hud-brand .hud-tagline {
+    text-align: center;
+  }
+}

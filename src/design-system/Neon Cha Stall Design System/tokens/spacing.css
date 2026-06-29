@@ -1,0 +1,41 @@
+/* ── Spacing, radius, layout ───────────────────────────────────────────────
+   HUD geometry is sharp: small radii, chamfered corners, thin tech borders.
+*/
+:root {
+  /* 4px base spacing scale */
+  --sp-0: 0; /* @kind spacing */  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --sp-10: 128px;
+
+  /* Radius — kept tight; HUD prefers chamfers over round */
+  --r-none: 0; /* @kind radius */
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-pill: 999px;
+  --chamfer: 10px;  /* corner cut size for clip-path bevels */
+
+  /* Borders */
+  --bw-hair: 1px; /* @kind spacing */
+  --bw-line: 2px; /* @kind spacing */
+  --bw-bold: 3px; /* @kind spacing */
+
+  /* Layout */
+  --container: 1280px; /* @kind spacing */
+  --gutter: var(--sp-5); /* @kind spacing */
+  --hud-inset: var(--sp-4); /* @kind spacing */
+
+  /* Z-index */
+  --z-scene: 0; /* @kind other */
+  --z-fog: 10; /* @kind other */
+  --z-signage: 20; /* @kind other */
+  --z-hud: 40; /* @kind other */
+  --z-modal: 60; /* @kind other */
+}
